@@ -5,6 +5,7 @@ import { google } from "@ai-sdk/google";
 
 import { db } from "@/firebase/admin";
 import { feedbackSchema } from "@/constants";
+import { storeInterviewInsights } from "@/lib/memory";
 
 export async function createFeedback(params: CreateFeedbackParams) {
   const { interviewId, userId, transcript, feedbackId } = params;
@@ -58,6 +59,15 @@ export async function createFeedback(params: CreateFeedbackParams) {
     }
 
     await feedbackRef.set(feedback);
+
+    // Store insights so future interviews can be personalized (no-op if GI_URL not set)
+    await storeInterviewInsights({
+      userId,
+      role: (await getInterviewById(interviewId))?.role ?? "unknown",
+      totalScore: object.totalScore,
+      strengths: object.strengths,
+      areasForImprovement: object.areasForImprovement,
+    }).catch(() => {});
 
     return { success: true, feedbackId: feedbackRef.id };
   } catch (error) {

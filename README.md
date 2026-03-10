@@ -73,6 +73,26 @@ If you're getting started and need assistance or face any bugs, join our active 
 
 and many more, including code architecture and reusability
 
+## 🧠 Memory (powered by General Intellect)
+
+This project optionally integrates [General Intellect](https://github.com/General-Intellect/general-intellect) — a lightweight, open-source memory layer that gives the AI interviewer persistent memory across sessions.
+
+**What it does:**
+- After each interview, performance insights are stored as memories (role, score, strengths, areas to improve)
+- Before generating new interview questions, past performance is recalled to personalize difficulty and focus areas
+
+**To enable:**
+
+```bash
+# Start the memory server
+docker run -p 8000:8000 generalintelect/gi-server
+
+# Add to .env.local
+GI_URL=http://localhost:8000
+```
+
+If `GI_URL` is not set, the app behaves exactly as before — memory degrades gracefully with no errors.
+
 ## <a name="quick-start">🤸 Quick Start</a>
 
 Follow these steps to set up the project locally on your machine.
@@ -122,6 +142,9 @@ NEXT_PUBLIC_FIREBASE_APP_ID=
 FIREBASE_PROJECT_ID=
 FIREBASE_CLIENT_EMAIL=
 FIREBASE_PRIVATE_KEY=
+
+# Optional: persistent memory via General Intellect
+# GI_URL=http://localhost:8000
 ```
 
 Replace the placeholder values with your actual **[Firebase](https://firebase.google.com/)**, **[Vapi](https://vapi.ai/?utm_source=youtube&utm_medium=video&utm_campaign=jsmastery_recruitingpractice&utm_content=paid_partner&utm_term=recruitingpractice)** credentials.
