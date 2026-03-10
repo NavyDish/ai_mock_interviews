@@ -60,14 +60,16 @@ export async function createFeedback(params: CreateFeedbackParams) {
 
     await feedbackRef.set(feedback);
 
-    // Store insights so future interviews can be personalized (no-op if GI_URL not set)
-    await storeInterviewInsights({
-      userId,
-      role: (await getInterviewById(interviewId))?.role ?? "unknown",
-      totalScore: object.totalScore,
-      strengths: object.strengths,
-      areasForImprovement: object.areasForImprovement,
-    }).catch(() => {});
+    // Store insights so future interviews can be personalized (fire-and-forget, no-op if GI_URL not set)
+    getInterviewById(interviewId).then((interview) =>
+      storeInterviewInsights({
+        userId,
+        role: interview?.role ?? "unknown",
+        totalScore: object.totalScore,
+        strengths: object.strengths,
+        areasForImprovement: object.areasForImprovement,
+      })
+    ).catch(() => {});
 
     return { success: true, feedbackId: feedbackRef.id };
   } catch (error) {

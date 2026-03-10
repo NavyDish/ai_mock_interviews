@@ -84,7 +84,13 @@ This project optionally integrates [General Intellect](https://github.com/Genera
 **To enable:**
 
 ```bash
-# Start the memory server
+# Option A — Docker Hub (once image is published)
+docker run -p 8000:8000 generalintelect/gi-server
+
+# Option B — Build from source
+git clone https://github.com/General-Intellect/general-intellect
+cd general-intellect
+docker build -t generalintelect/gi-server ./server
 docker run -p 8000:8000 generalintelect/gi-server
 
 # Add to .env.local
